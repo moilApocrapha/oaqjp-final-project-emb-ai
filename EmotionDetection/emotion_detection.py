@@ -8,6 +8,10 @@ def emotion_detector(text_to_analyze):
     INPUT = { "raw_document": { "text": text_to_analyze } }
 
     response = requests.post(URL, json=INPUT, headers=HEADER)
+    if response.status_code == 400:
+        return {'anger': None, 'disgust': None, 'fear': None, 
+            'joy': None, 'sadness': None, 'dominant_emotion': None}
+
     return fmt_emotion_score(response.text)
 
 def fmt_emotion_score(product):
@@ -26,6 +30,7 @@ def fmt_emotion_score(product):
             emotion = k
     
     scores['dominant_emotion'] = emotion
+    print(scores)
     return scores
     
 '''Response objects look like this:
